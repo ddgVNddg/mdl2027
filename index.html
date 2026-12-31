@@ -20,9 +20,15 @@
   src:url("fonts/shuti.woff2") format("woff2");
   font-display:swap;
 }
+@font-face{
+  font-family:"KaiWeb";
+  src:url("fonts/kaiti.woff2") format("woff2");
+  font-display:swap;
+}
 :root{
   --hand:"XingKaiWeb","STXingkai","华文行楷","ShuTiWeb","FZShuTi","KaiTi","Kaiti SC",serif;
   --hand2:"ShuTiWeb","FZShuTi","方正舒体","XingKaiWeb","KaiTi","Kaiti SC",serif;
+  --kai:"KaiWeb","KaiTi","STKaiti","楷体","Kaiti SC",serif;
   --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
   --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
   --gold:#f6d38a; --gold-hi:#fff3d6; --gold-deep:#b9843a; --accent:#ff9ab8;
@@ -128,24 +134,20 @@ html[data-phase="eve"] .only-ny{display:none !important}
 html[data-phase="ny"] .cover{
   background:radial-gradient(1100px 720px at 50% 40%, rgba(60,10,24,.25) 0%, rgba(26,6,14,.46) 46%, rgba(14,3,8,.74) 100%);
 }
-.cover.hide{opacity:0;visibility:hidden;pointer-events:none}
-.cover-inner{max-width:760px;width:100%;transform:translateY(-1vh);display:flex;flex-direction:column;align-items:center}
+.cover.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
+.cover.hide .envelope{display:none}
+.cover-inner{position:relative;max-width:760px;width:100%;transform:translateY(-1vh);display:flex;flex-direction:column;align-items:center}
 .eyebrow{font-size:12px;letter-spacing:.42em;color:var(--gold);opacity:.88;margin-bottom:8px;text-indent:.42em;text-transform:uppercase}
 .year{
-  font-family:"Times New Roman",Georgia,serif;font-weight:700;
-  font-size:clamp(58px,12vw,132px);line-height:.95;letter-spacing:.04em;margin:0;
-  color:transparent;-webkit-text-stroke:1px rgba(246,211,138,.55);
-  background:linear-gradient(180deg, rgba(246,211,138,.32), rgba(246,211,138,.03));
-  -webkit-background-clip:text;background-clip:text;
-  filter:drop-shadow(0 0 26px rgba(246,211,138,.2));
+  font-family:var(--kai);font-weight:400;
+  font-size:clamp(74px,15vw,164px);line-height:1;letter-spacing:.06em;margin:0;
+  color:#f6d7a2;
+  text-shadow:0 2px 0 rgba(90,55,15,.45),0 0 1px rgba(0,0,0,.3);
+  -webkit-text-stroke:0;filter:none;animation:none;
 }
 html[data-phase="ny"] .year{
-  -webkit-text-stroke:0;
-  background:linear-gradient(100deg,#8a5a22 0%,#ffd98f 16%,#fff6dc 30%,#f0b95c 44%,#9a6626 58%,#ffd98f 74%,#fff1c9 88%,#c98a3a 100%);
-  background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:foil 6s linear infinite;
-  filter:drop-shadow(0 0 30px rgba(255,218,143,.35));
+  color:#ffe1a0;
+  text-shadow:0 2px 0 rgba(95,35,10,.5),0 0 30px rgba(255,180,90,.18);
 }
 .cover-title{
   font-family:var(--hand);font-weight:400;margin:14px 0 2px;
@@ -196,7 +198,7 @@ html[data-phase="ny"] .env-flap{background:linear-gradient(180deg,#5c2131,#2d0d1
 .envelope:hover .env-flap{transform:rotateX(-12deg)}
 .envelope.opening .env-flap,.envelope.opening:hover .env-flap{transform:rotateX(-180deg)}
 .envelope.opening .env-front{transform:translateY(6%)}
-.envelope.opening .env-paper{transform:translateY(-58%) scale(1)}
+.envelope.opening .env-paper{transform:translateY(-72%) scale(1.02)}
 .env-seal{
   position:absolute;left:50%;top:52%;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:6;
   border-radius:50%;display:grid;place-items:center;
@@ -432,6 +434,98 @@ html[data-phase="ny"] .fc-back{
   .spec td{font-size:13.5px}
   .seal-stamp{width:54px;height:54px;font-size:17px}
 }
+
+/* ===== v3: doodles, kaomoji, unfold, omikuji ===== */
+.doodle{display:block;color:var(--gold);pointer-events:none;overflow:visible}
+.cd{position:absolute;opacity:.78;--r:0deg;transform:rotate(var(--r));animation:twk 4s ease-in-out infinite}
+.cd1{width:34px;left:1%;top:5%;--r:-14deg}
+.cd2{width:22px;right:1%;top:9%;--r:16deg;animation-delay:.7s}
+.cd3{width:20px;right:6%;bottom:3%;--r:-10deg;animation-delay:1.2s}
+.cd4{width:26px;left:5%;bottom:7%;--r:10deg;animation-delay:.4s}
+@keyframes twk{50%{opacity:.3;transform:rotate(var(--r)) scale(.84)}}
+.cover-kao{font-family:var(--hand);font-size:clamp(16px,2.4vw,21px);color:var(--gold);opacity:.92;margin:6px 0 0;letter-spacing:.08em;transform:rotate(-3deg);text-shadow:0 0 18px rgba(246,211,138,.25)}
+.kao-ink{font-family:var(--hand);color:#9a6a3c;opacity:.9;font-size:.92em;letter-spacing:0}
+html[data-phase="ny"] .kao-ink{color:#9a5a30}
+.letter-card h2 .scribble{display:block;width:92px;height:14px;margin:2px 0 0 4px;color:#b8893f;opacity:.85}
+.letter-card .ld-heart{position:absolute;right:28px;top:60px;width:26px;color:#c0564a;opacity:.6;--r:9deg;transform:rotate(var(--r));animation:twk 4.8s ease-in-out infinite}
+.letter-card .ld-star{position:absolute;right:18px;bottom:96px;width:20px;color:#b8893f;opacity:.5;--r:-12deg;transform:rotate(var(--r));animation:twk 4.2s ease-in-out infinite}
+.manual .md-smile{position:absolute;right:18px;top:16px;width:26px;color:var(--gold);opacity:.5;--r:8deg;transform:rotate(var(--r));animation:twk 5s ease-in-out infinite}
+
+/* letter unfolding */
+#letter.enter .letter-card{animation:unfold 1.05s cubic-bezier(.2,.82,.2,1) both}
+@keyframes unfold{
+  0%{opacity:0;transform:perspective(1400px) rotateX(-84deg) scale(.88) translateY(-40px)}
+  55%{opacity:1;transform:perspective(1400px) rotateX(5deg) scale(1) translateY(0)}
+  100%{opacity:1;transform:perspective(1400px) rotateX(0) scale(1) translateY(0)}
+}
+#letter.enter .letter-card > :not(.corner):not(.doodle){
+  animation:lineUp .8s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:calc(.36s + var(--d,0) * .075s);
+}
+@keyframes lineUp{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+
+/* omikuji */
+.omi-lead{font-size:13px;letter-spacing:.12em;color:var(--muted);margin:-6px 0 12px;text-align:center}
+.omi-stage{position:relative;width:min(330px,86vw);height:430px;max-height:54vh;min-height:380px;display:flex;align-items:center;justify-content:center;perspective:1200px;margin:0 auto}
+.omi-box{position:relative;width:154px;height:208px;cursor:pointer;outline:none;transform-origin:50% 88%;transition:opacity .45s ease,transform .45s ease;filter:drop-shadow(0 26px 34px rgba(0,0,0,.5))}
+.omi-box:focus-visible{box-shadow:0 0 0 3px rgba(246,211,138,.55);border-radius:14px}
+.omi-box.hide{opacity:0;transform:scale(.66) translateY(26px);pointer-events:none}
+.omi-body{position:absolute;left:0;right:0;bottom:0;height:170px;border-radius:12px 12px 18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#ffe9b8;
+  background:linear-gradient(180deg,#8f2b24 0%,#6a1518 45%,#3a090c 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,214,140,.35),inset 0 -18px 26px rgba(0,0,0,.35),inset 0 14px 18px rgba(255,255,255,.08);}
+html[data-phase="eve"] .omi-body{background:linear-gradient(180deg,#2a3466 0%,#182046 45%,#0a0f24 100%)}
+.omi-body b{font-family:var(--hand);font-weight:400;font-size:34px;letter-spacing:.18em;text-indent:.18em;color:var(--gold-hi);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.omi-body em{font-style:normal;font-size:10.5px;letter-spacing:.34em;text-indent:.34em;opacity:.7;color:var(--gold)}
+.omi-rim{position:absolute;left:-12px;right:-12px;bottom:162px;height:34px;border-radius:50%;z-index:3;
+  background:linear-gradient(180deg,#ffe4a8,#c98a3a 45%,#6e3b10 100%);
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,.45),0 8px 16px rgba(0,0,0,.5);}
+html[data-phase="eve"] .omi-rim{background:linear-gradient(180deg,#ffe9b8,#c9a15a 45%,#5a3d16 100%)}
+.omi-hole{position:absolute;left:50%;bottom:170px;width:74px;height:20px;margin-left:-37px;border-radius:50%;background:#0d0505;z-index:2;box-shadow:inset 0 6px 10px #000}
+.omi-sticks{position:absolute;left:50%;bottom:170px;width:0;height:60px;z-index:1}
+.omi-sticks i{position:absolute;left:-4px;bottom:0;width:8px;height:62px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#fff0cf,#d3a666);transform-origin:50% 100%;transform:rotate(var(--a));box-shadow:0 0 0 1px rgba(90,50,10,.25)}
+.omi-stick{position:absolute;left:50%;bottom:172px;width:18px;height:96px;margin-left:-9px;border-radius:6px 6px 0 0;z-index:4;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;
+  background:linear-gradient(180deg,#fff7e4,#e9c692 60%,#c99b5e);color:#5a2410;font-family:var(--kai);font-size:19px;line-height:1;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);opacity:0;transform:translateY(96px);transition:transform .7s cubic-bezier(.18,1.3,.32,1),opacity .3s ease}
+.omi-box.stick-out .omi-stick{opacity:1;transform:translateY(-46px)}
+.omi-box.shaking{animation:omiShake .78s ease}
+@keyframes omiShake{0%,100%{transform:rotate(0)}12%{transform:rotate(-9deg) translateY(-4px)}26%{transform:rotate(8deg) translateY(-2px)}40%{transform:rotate(-6deg)}54%{transform:rotate(5deg)}68%{transform:rotate(-3deg)}82%{transform:rotate(2deg)}}
+.omi-slip{position:absolute;left:50%;top:50%;width:min(302px,86vw);margin:0;padding:22px 24px 22px;border-radius:4px;text-align:center;color:#33241a;
+  background:radial-gradient(600px 260px at 20% 0%, rgba(255,255,255,.65), transparent 70%),repeating-linear-gradient(90deg, rgba(160,110,60,.05) 0 1px, transparent 1px 26px),linear-gradient(180deg,#fdf6e6,#f3e6cc);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(150,105,40,.28),inset 0 0 40px rgba(190,150,90,.15);
+  transform:translate(-50%,-50%) rotateX(-90deg) scale(.94);opacity:0;visibility:hidden;transform-origin:50% 0%;transition:none;z-index:5}
+.omi-slip::before,.omi-slip::after{content:"";position:absolute;left:12px;right:12px;height:1px;background:rgba(160,110,60,.25)}
+.omi-slip::before{top:10px}.omi-slip::after{bottom:10px}
+.omi-slip.show{visibility:visible;opacity:1;transform:translate(-50%,-50%) rotateX(0) scale(1);animation:slipUnroll .95s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion: reduce){
+  .cd,.ld-heart,.ld-star,.md-smile{animation:none!important}
+  #letter.enter .letter-card,#letter.enter .letter-card > :not(.corner):not(.doodle){animation:none!important}
+  .omi-box.shaking{animation:none!important}
+  .omi-slip.show{animation:none!important;transform:translate(-50%,-50%) rotateX(0) scale(1)}
+}
+@keyframes slipUnroll{
+  0%{transform:translate(-50%,-50%) rotateX(-88deg) scale(.9);opacity:0}
+  45%{opacity:1}
+  70%{transform:translate(-50%,-50%) rotateX(6deg) scale(1.01)}
+  100%{transform:translate(-50%,-50%) rotateX(0) scale(1);opacity:1}
+}
+.slip-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.28em;color:#9a7040;padding:0 2px 8px;border-bottom:1px solid rgba(160,110,60,.25)}
+.slip-level{font-family:var(--hand);font-size:clamp(46px,8vw,62px);line-height:1.15;color:#b02a20;letter-spacing:.16em;text-indent:.16em;margin:8px 0 6px;font-weight:400;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.slip-poem{font-family:var(--hand2);font-size:clamp(17px,2.6vw,21px);line-height:1.85;color:#2e2114;letter-spacing:.06em}
+.slip-poem span{display:block}
+.slip-rows{margin:12px 0 6px;padding-top:10px;border-top:1px dashed rgba(160,110,60,.4);font-size:13.5px;color:#4a3620;text-align:left}
+.slip-rows div{display:flex;gap:10px;line-height:1.8}
+.slip-rows dt{flex:none;width:3.4em;color:#a06a2e;letter-spacing:.14em}
+.slip-rows dd{margin:0}
+.slip-stamp{position:absolute;right:14px;bottom:12px;width:34px;height:34px;border-radius:50%;border:1.6px solid rgba(176,42,32,.75);color:rgba(176,42,32,.85);font-family:var(--hand);font-size:13px;display:grid;place-items:center;transform:rotate(-10deg);opacity:.85}
+.omi-hint{margin:0;font-size:12.5px;letter-spacing:.2em;color:var(--faint);text-align:center;min-height:1.6em}
+.fortune-actions .btn-ghost{margin-top:0}
+.midnight .m-year{font-family:var(--kai);font-weight:400}
+@media(max-width:640px){
+  .cd1,.cd4{display:none}
+  .letter-card .ld-heart{right:16px;top:44px;width:20px}
+  .letter-card .ld-star{right:12px;bottom:84px;width:16px}
+  .omi-stage{height:420px}
+}
 </style>
 </head>
 <body class="locked" data-phase="eve">
@@ -440,6 +534,13 @@ html[data-phase="ny"] .fc-back{
 <div class="meteor" aria-hidden="true"></div>
 <canvas id="fw" aria-hidden="true"></canvas>
 <div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="d-heart" viewBox="0 0 48 44"><path d="M24 40C10 30 4 22 4 14 4 8 8 4 14 4c4 0 8 2 10 6 2-4 6-6 10-6 6 0 10 4 10 10 0 8-6 16-20 26z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="d-star" viewBox="0 0 40 40"><path d="M20 3l4.5 11.5L36 16l-9 7.6L30 36l-10-6.4L10 36l3-12.4L4 16l11.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="d-sparkle" viewBox="0 0 24 24"><path d="M12 2v7M12 15v7M2 12h7M15 12h7M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="d-squiggle" viewBox="0 0 120 12"><path d="M2 8c10-8 18-8 26 0s16 8 24 0 16-8 24 0 16 8 24 0 12-6 18-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="d-smiley" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 16c1-1.5 3-1.5 4 0M23 16c1-1.5 3-1.5 4 0M13 24c3 4 11 4 14 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</defs></svg>
 
 <button class="audio-btn" id="audioBtn" type="button" aria-label="音乐开关" title="音乐开关">
   <svg viewBox="0 0 24 24" id="audioIcon"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
@@ -448,6 +549,10 @@ html[data-phase="ny"] .fc-back{
 <!-- ===== COVER ===== -->
 <section class="cover" id="cover">
   <div class="cover-inner">
+    <svg class="doodle cd cd1" aria-hidden="true"><use href="#d-sparkle"/></svg>
+    <svg class="doodle cd cd2" aria-hidden="true"><use href="#d-star"/></svg>
+    <svg class="doodle cd cd3" aria-hidden="true"><use href="#d-heart"/></svg>
+    <svg class="doodle cd cd4" aria-hidden="true"><use href="#d-sparkle"/></svg>
     <div class="eyebrow only-eve">2027 · NEW YEAR GIFT</div>
     <div class="eyebrow only-ny">2027 · HAPPY NEW YEAR</div>
     <h1 class="year foil" aria-hidden="true">2027</h1>
@@ -455,6 +560,7 @@ html[data-phase="ny"] .fc-back{
     <h2 class="cover-title foil only-ny">校霸，<b>新年快乐</b></h2>
     <p class="cover-sub only-eve">一份小小的心意 · 零点前悄悄送达</p>
     <p class="cover-sub only-ny">新年的第一缕光，和第一份礼物</p>
+    <div class="cover-kao">(｡･ω･｡)ﾉ♡</div>
 
     <button class="envelope" id="envelope" type="button" aria-label="拆开信封">
       <span class="env-back"></span>
@@ -485,15 +591,17 @@ html[data-phase="ny"] .fc-back{
       <svg class="corner tr" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 46V14C2 7 7 2 14 2h32"/><path d="M9 40V18c0-5 3-9 9-9h22"/><path d="M16 16c5 0 8 3 8 8"/></svg>
       <svg class="corner bl" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 46V14C2 7 7 2 14 2h32"/><path d="M9 40V18c0-5 3-9 9-9h22"/><path d="M16 16c5 0 8 3 8 8"/></svg>
       <svg class="corner br" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 46V14C2 7 7 2 14 2h32"/><path d="M9 40V18c0-5 3-9 9-9h22"/><path d="M16 16c5 0 8 3 8 8"/></svg>
+      <svg class="doodle ld-heart" aria-hidden="true"><use href="#d-heart"/></svg>
+      <svg class="doodle ld-star" aria-hidden="true"><use href="#d-star"/></svg>
       <div class="card-eyebrow">A LETTER FOR YOU</div>
-      <h2>校霸：</h2>
-      <p>见字如面。</p>
+      <h2>校霸：<svg class="doodle scribble" aria-hidden="true"><use href="#d-squiggle"/></svg></h2>
+      <p>见字如面。<span class="kao-ink">（*^▽^*）</span></p>
       <p>认识快半年了，从同班同学到能聊到一块儿的朋友，想想还挺奇妙的。</p>
       <p>谢谢你愿意跟我做朋友，也谢谢你没嫌弃我这个话有点多的“小弟”。</p>
       <p>2027 年，愿你少一点烦心事，多一点顺顺利利；想做的事都能做成，想去的地方都能去看看。</p>
       <p>要是累了，就歇一歇，不用什么都自己扛。</p>
       <p>新的一年，也请继续做那个很酷的校霸——至于跑腿、捧场、随叫随到这种事，交给您的头牌小弟就好。</p>
-      <p style="text-indent:0">新年快乐！</p>
+      <p style="text-indent:0">新年快乐！<span class="kao-ink">(￣▽￣)ノ</span></p>
       <div class="sign">
         <div class="sign-name">—— 您的头牌小弟</div>
         <div class="sign-date">2026.12.31</div>
@@ -520,6 +628,7 @@ html[data-phase="ny"] .fc-back{
       <div class="orn"><i></i></div>
     </div>
     <div class="manual">
+      <svg class="doodle md-smile" aria-hidden="true"><use href="#d-smiley"/></svg>
       <table class="spec">
         <tr><th>品名</th><td>校霸（2027 限定版，仅此一件）</td></tr>
         <tr><th>产地</th><td>我们班</td></tr>
@@ -527,7 +636,7 @@ html[data-phase="ny"] .fc-back{
         <tr><th>有效期</th><td>长期有效，永久在线</td></tr>
         <tr><th>日常保养</th><td>按时吃饭 · 早点睡觉 · 少熬夜</td></tr>
         <tr><th>注意事项</th><td>开心优先；遇到难题，欢迎随时找朋友</td></tr>
-        <tr><th>售后服务</th><td>您的头牌小弟，全年无休</td></tr>
+        <tr><th>售后服务</th><td>您的头牌小弟，全年无休 <span class="kao">╰(*°▽°*)╯</span></td></tr>
         <tr class="hl"><th>特别提示</th><td>2027 年，请继续做你自己。不用变成任何人，你已经很好了。</td></tr>
       </table>
     </div>
@@ -535,25 +644,35 @@ html[data-phase="ny"] .fc-back{
 
   <article class="section reveal" id="fortune">
     <div class="sec-head">
-      <div class="kicker">FORTUNE · 2027</div>
-      <h2>抽一张你的新年签</h2>
+      <div class="kicker">OMIKUJI · 2027</div>
+      <h2>抽一支你的新年签</h2>
       <div class="orn"><i></i></div>
     </div>
-    <div class="fortune-wrap">
-      <p class="fortune-lead">心里默念一件小事，再翻牌。</p>
-      <div class="fortune-scene">
-        <div class="fortune-card" id="fortuneCard" role="button" tabindex="0" aria-label="抽签">
-          <div class="fc-face fc-back"><div class="fc-glyph">签</div><div class="fc-hint">敲一下，抽张好签</div></div>
-          <div class="fc-face fc-front">
-            <div class="lvl" id="fLvl">上上签</div>
-            <div class="txt" id="fTxt">所愿皆得</div>
-            <div class="note" id="fNote">心里惦记的事，2027 会陆续给你回音。</div>
-            <div class="fc-stamp">2027</div>
-          </div>
+    <div class="omikuji" id="omikuji">
+      <p class="omi-lead">像在神社抽签那样——心里先默念一件小事，再摇一摇签筒。</p>
+      <div class="omi-stage" id="omiStage">
+        <div class="omi-box" id="omiBox" role="button" tabindex="0" aria-label="摇签筒抽签">
+          <span class="omi-sticks" aria-hidden="true"><i style="--a:-16deg"></i><i style="--a:-8deg"></i><i style="--a:0deg"></i><i style="--a:8deg"></i><i style="--a:16deg"></i></span>
+          <span class="omi-stick" aria-hidden="true"><b id="omiNo">?</b></span>
+          <span class="omi-rim" aria-hidden="true"></span>
+          <span class="omi-hole" aria-hidden="true"></span>
+          <span class="omi-body"><b>御神籤</b><em>2027 · 校霸</em></span>
+        </div>
+        <div class="omi-slip" id="omiSlip" aria-hidden="true">
+          <div class="slip-head"><span>御 神 籤</span><span id="slipNo">第 一 番</span></div>
+          <div class="slip-level" id="slipLevel">大吉</div>
+          <div class="slip-poem" id="slipPoem"></div>
+          <dl class="slip-rows">
+            <div><dt>愿 事</dt><dd id="slipWish"></dd></div>
+            <div><dt>学 业</dt><dd id="slipStudy"></dd></div>
+            <div><dt>幸运物</dt><dd id="slipLuck"></dd></div>
+          </dl>
+          <div class="slip-stamp">校霸</div>
         </div>
       </div>
+      <p class="omi-hint" id="omiHint">· 摇一摇 ·</p>
       <div class="fortune-actions">
-        <button class="btn-ghost" id="drawBtn" type="button">抽取我的新年签</button>
+        <button class="btn-ghost" id="drawBtn" type="button">摇一支签</button>
         <button class="btn-ghost" id="fwBtn" type="button">再看一次烟花</button>
       </div>
     </div>
@@ -662,15 +781,23 @@ html[data-phase="ny"] .fc-back{
     env.classList.add('opening');
     Music.start();
     FW.salvo(6);
-    setTimeout(function(){ FW.burst(innerWidth/2, innerHeight*0.34, {kind:'heart'}); }, 250);
+    setTimeout(function(){ FW.burst(innerWidth/2, innerHeight*0.36, {kind:'heart'}); }, 300);
+    setTimeout(function(){ FW.salvo(5); }, 900);
     setTimeout(function(){
       cover.classList.add('hide');
       document.body.classList.remove('locked');
-      $('#letter').classList.add('in');
-      setTimeout(function(){ revealScan(); }, 60);
-    }, 1150);
-    setTimeout(function(){ FW.salvo(4); }, 1400);
-    setTimeout(function(){ window.scrollTo({top: Math.max(0, $('#letter').offsetTop - 20), behavior:'smooth'}); }, 1500);
+      var L = $('#letter');
+      var kids = L.querySelectorAll('.letter-card > :not(.corner):not(.doodle)');
+      for(var i=0;i<kids.length;i++) kids[i].style.setProperty('--d', i);
+      L.classList.add('in');
+      L.classList.add('enter');
+      setTimeout(function(){ revealScan(); }, 80);
+      countUp();
+    }, 1250);
+    setTimeout(function(){
+      window.scrollTo({top: Math.max(0, $('#letter').offsetTop - 20), behavior:'smooth'});
+    }, 1550);
+    setTimeout(function(){ FW.burst(innerWidth*0.5, innerHeight*0.26, {kind:'ring'}); FW.confetti(); }, 1700);
   }
   $('#envelope').addEventListener('click', openGift);
 
@@ -711,54 +838,75 @@ html[data-phase="ny"] .fc-back{
     countUp();
   }, {passive:true});
 
-  /* ---------- fortune ---------- */
-  var FORTUNES = [
-    ['上上签','所愿皆得','心里惦记的事，2027 会陆续给你回音。'],
-    ['上上签','心想事成','你悄悄许过的愿，今年会认真兑现。'],
-    ['上上签','万事胜意','每一件小事，都刚好合你的心意。'],
-    ['上上签','逢考必过','会的都考，考的都会，落笔生风。'],
-    ['上上签','平安喜乐','平平安安，快快乐乐，比什么都强。'],
-    ['上签','每天开心','这一年，笑的时候要比皱眉的时候多。'],
-    ['上签','好运连连','好运不必太大，每天来一点就很好。'],
-    ['上签','好好吃饭','按时吃饭，早点睡觉，把身体照顾得妥妥的。'],
-    ['上签','自在如风','少被琐事绊住脚，想去的地方都去看看。'],
-    ['上签','不慌不忙','按自己的节奏走，慢一点也没关系。']
+  /* ---------- omikuji ---------- */
+  var OMI = [
+    {lv:'大吉', poem:['云开月出照前路','心想之事渐有回音','好风借力上青云','岁岁平安常欢喜'], wish:'心里惦记的那件事，会如愿。', study:'会的都考，考的都会。', luck:'一支顺手的笔'},
+    {lv:'大吉', poem:['春风得意马蹄轻','所求皆得笑颜开','贵人相助添新彩','一路生花向未来'], wish:'想做的事，都能做成。', study:'思路清晰，下笔有神。', luck:'窗边的一束光'},
+    {lv:'中吉', poem:['雨过天晴山色新','慢工细作自成果','不必心急赶路人','花开花落总有时'], wish:'慢一点，也会到达。', study:'稳扎稳打，渐入佳境。', luck:'一杯温热的奶茶'},
+    {lv:'中吉', poem:['海上生明月','天涯共此时','有友常相伴','笑语满归途'], wish:'身边有朋友，心里有光。', study:'保持节奏，就很了不起。', luck:'下课后的十分钟'},
+    {lv:'小吉', poem:['小荷才露尖尖角','早有蜻蜓立上头','小小愿望列成行','一件一件都实现'], wish:'小小的愿望，列成清单去实现。', study:'每天进步一点点。', luck:'便利贴上的星星'},
+    {lv:'小吉', poem:['清晨一阵微风过','吹散昨日小烦忧','饭后散步看晚霞','寻常日子也温柔'], wish:'平常的日子，也过得温柔。', study:'早睡早起，状态满分。', luck:'傍晚的晚霞'},
+    {lv:'吉', poem:['山有木兮木有枝','心有所向不知寒','今日种下小种子','来年春天会发芽'], wish:'种下的种子，来年会发芽。', study:'积累不会白费。', luck:'一本好看的笔记本'},
+    {lv:'吉', poem:['灯火万家城四畔','星河一道水中央','有梦不觉夜路长','有人陪你看星光'], wish:'有人陪你一起看星星。', study:'遇到难题有人一起想。', luck:'一张手写的便签'},
+    {lv:'半吉', poem:['半山腰处云起时','停一停也无妨事','歇好了再往前走','风景还在前面等'], wish:'累了就歇一歇，不着急。', study:'调整状态，重新出发。', luck:'午后的十分钟小憩'},
+    {lv:'末吉', poem:['冬日长夜终会明','寒尽春来万物生','静水流深处','后福自盈盈'], wish:'好事在后头，耐心等着。', study:'厚积薄发，后劲很足。', luck:'热腾腾的一碗面'}
   ];
-  var fCard = $('#fortuneCard'), flipping = false, deck = [], draws = 0;
-  function shuffleDeck(){
-    deck = FORTUNES.map(function(_, i){ return i; });
-    for(var i = deck.length - 1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+  var NUM = ['一','二','三','四','五','六','七','八','九','十'];
+  var omiBox = $('#omiBox'), omiSlip = $('#omiSlip'), omiHint = $('#omiHint'), drawBtn = $('#drawBtn');
+  var omiBusy = false, omiDeck = [], omiShown = false;
+  function omiShuffle(){
+    omiDeck = OMI.map(function(_, i){ return i; });
+    for(var i = omiDeck.length - 1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)), t = omiDeck[i]; omiDeck[i] = omiDeck[j]; omiDeck[j] = t; }
   }
-  function setFace(i){
-    $('#fLvl').textContent = FORTUNES[i][0];
-    $('#fTxt').textContent = FORTUNES[i][1];
-    $('#fNote').textContent = FORTUNES[i][2];
+  function omiFill(idx){
+    var f = OMI[idx];
+    $('#slipNo').textContent = '第 ' + NUM[idx] + ' 番';
+    $('#slipLevel').textContent = f.lv;
+    $('#slipPoem').innerHTML = f.poem.map(function(l){ return '<span>' + l + '</span>'; }).join('');
+    $('#slipWish').textContent = f.wish;
+    $('#slipStudy').textContent = f.study;
+    $('#slipLuck').textContent = f.luck;
   }
-  function goldPuff(){
-    var r = fCard.getBoundingClientRect();
-    FW.burst(r.left + r.width/2, r.top + r.height*0.35, {kind:'ring'});
+  function omiReset(){
+    omiSlip.classList.remove('show'); omiSlip.setAttribute('aria-hidden', 'true');
+    omiBox.classList.remove('hide', 'stick-out', 'shaking');
+    $('#omiNo').textContent = '?';
+    omiHint.textContent = '· 摇一摇 ·';
+    omiShown = false;
   }
-  function draw(){
-    if(flipping) return; flipping = true;
-    if(!deck.length) shuffleDeck();
-    var i = deck.pop();
-    draws++;
-    $('#drawBtn').textContent = '再抽一张';
-    if(fCard.classList.contains('flipped')){
-      fCard.classList.remove('flipped');
-      setTimeout(function(){
-        setFace(i); fCard.classList.add('flipped'); goldPuff();
-        setTimeout(function(){ flipping = false; }, 800);
-      }, 390);
-    } else {
-      setFace(i);
-      setTimeout(function(){ fCard.classList.add('flipped'); goldPuff(); }, 80);
-      setTimeout(function(){ flipping = false; }, 860);
-    }
+  function omiShake(){
+    if(omiBusy) return;
+    if(omiShown) omiReset();
+    omiBusy = true;
+    if(!omiDeck.length) omiShuffle();
+    var idx = omiDeck.pop();
+    omiBox.classList.remove('hide', 'stick-out');
+    omiBox.classList.add('shaking');
+    $('#omiNo').textContent = '?';
+    omiHint.textContent = '签筒摇一摇…';
+    if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
+    setTimeout(function(){
+      omiBox.classList.remove('shaking');
+      $('#omiNo').textContent = NUM[idx];
+      omiBox.classList.add('stick-out');
+      omiHint.textContent = '抽到了 · 第 ' + NUM[idx] + ' 番';
+    }, 760);
+    setTimeout(function(){
+      omiFill(idx);
+      omiBox.classList.add('hide');
+      omiSlip.classList.add('show');
+      omiSlip.setAttribute('aria-hidden', 'false');
+      omiHint.textContent = '签文已展开 · 收好这一支';
+      var r = omiSlip.getBoundingClientRect();
+      FW.burst(r.left + r.width/2, r.top + r.height*0.26, {kind:'ring'});
+      FW.burst(r.left + r.width/2, r.top + r.height*0.2, {kind:'heart'});
+      drawBtn.textContent = '再摇一支';
+      omiShown = true; omiBusy = false;
+    }, 1500);
   }
-  fCard.addEventListener('click', draw);
-  fCard.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); draw(); } });
-  $('#drawBtn').addEventListener('click', draw);
+  omiBox.addEventListener('click', omiShake);
+  omiBox.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); omiShake(); } });
+  drawBtn.addEventListener('click', function(){ if(omiBusy) return; omiShake(); });
   $('#fwBtn').addEventListener('click', function(){ FW.salvo(6); setTimeout(function(){ FW.burst(innerWidth*0.5, innerHeight*0.3, {kind:'heart'}); }, 700); });
 
   /* ================= fireworks engine ================= */
@@ -946,7 +1094,7 @@ html[data-phase="ny"] .fc-back{
       window.addEventListener('resize', resize);
       // click fireworks
       window.addEventListener('pointerdown', function(e){
-        if(e.target && e.target.closest && e.target.closest('button,a,.fortune-card,.envelope')) return;
+        if(e.target && e.target.closest && e.target.closest('button,a,.envelope,.omi-box,.omi-slip')) return;
         launch(e.clientX, e.clientY);
       });
       requestAnimationFrame(step);
