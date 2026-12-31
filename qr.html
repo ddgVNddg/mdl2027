@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<title>扫一扫 · 2027 新年礼物</title>
+<style>
+@font-face{font-family:"GiftXing";src:url("fonts/xingkai.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"GiftKai";src:url("fonts/kaiti.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:30px 16px 24px;overflow-x:hidden;position:relative;
+  background:radial-gradient(1100px 760px at 50% 4%,#131937 0%,#0a0d1c 42%,#04050c 100%);
+  color:#f4ead6;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 500px at 50% 46%,rgba(255,180,90,.10),transparent 62%)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:660px}
+.kicker{font-size:11.5px;letter-spacing:.44em;text-indent:.44em;color:rgba(255,217,138,.82);margin-bottom:12px}
+h1{
+  margin:0 0 8px;font-weight:400;font-size:clamp(28px,5.4vw,44px);letter-spacing:.06em;line-height:1.25;
+  font-family:"STKaiti","KaiTi","Kaiti SC","楷体",serif;color:#ffe9bb;
+  text-shadow:0 0 34px rgba(255,180,80,.30),0 2px 0 rgba(0,0,0,.35);
+}
+.sub{margin:0;font-size:13.5px;letter-spacing:.16em;color:rgba(236,220,192,.72)}
+.card{
+  position:relative;margin-top:20px;padding:clamp(7px,1.3vw,13px);border-radius:28px;
+  background:linear-gradient(180deg,#10142f,#070913);
+  box-shadow:0 34px 90px rgba(0,0,0,.68),0 0 80px rgba(255,170,80,.10),
+    inset 0 0 0 1px rgba(255,215,150,.18),inset 0 1px 0 rgba(255,255,255,.07);
+  transition:background .45s ease,box-shadow .45s ease;
+}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:29px;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,226,170,.55),rgba(255,160,90,.05) 30%,rgba(160,170,255,.16) 62%,rgba(255,200,120,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.75}
+.card.cream{
+  background:linear-gradient(180deg,#fdf4e2,#f2e1bd);
+  box-shadow:0 34px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(140,90,30,.25),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.card.cream::before{opacity:.28}
+.card canvas{display:block;width:min(76vw,468px);height:min(76vw,468px);border-radius:18px;position:relative;z-index:1}
+.caption{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:13.5px;letter-spacing:.2em;color:rgba(246,234,212,.86)}
+.caption .dot{width:7px;height:7px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 12px rgba(255,190,100,.9);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.05)}}
+.hint{margin-top:8px;font-size:11.5px;letter-spacing:.1em;color:rgba(200,190,170,.55)}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.actions button{
+  appearance:none;border:1px solid rgba(255,215,150,.32);background:rgba(255,215,150,.06);color:#ffe6b5;
+  border-radius:999px;padding:9px 20px;font-size:13px;letter-spacing:.1em;cursor:pointer;
+  transition:background .25s ease,border-color .25s ease,transform .15s ease;font-family:inherit;
+}
+.actions button:hover{background:rgba(255,215,150,.14);border-color:rgba(255,215,150,.55)}
+.actions button:active{transform:scale(.96)}
+.actions button:focus-visible{outline:2px solid rgba(255,215,150,.7);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.caption .dot{animation:none}}
+@media (max-width:520px){
+  body{padding:22px 12px 20px}
+  .card{margin-top:16px;padding:8px;border-radius:22px}
+  .card canvas{width:min(84vw,400px);height:min(84vw,400px)}
+  .actions button{padding:8px 16px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main class="wrap">
+  <div class="kicker">2027 · NEW YEAR GIFT</div>
+  <h1>扫一扫，查收礼物</h1>
+  <p class="sub">这一枚二维码，是用烟花拼起来的</p>
+  <div class="card" id="card">
+    <canvas id="qr" width="1040" height="1040" role="img" aria-label="2027 新年礼物二维码，指向 mdl2027.top"></canvas>
+  </div>
+  <div class="caption"><span class="dot" aria-hidden="true"></span>用相机或微信扫一扫</div>
+  <div class="hint">手机上也可以长按二维码识别，或点「保存二维码」</div>
+  <div class="actions">
+    <button type="button" id="replay">重放烟花</button>
+    <button type="button" id="theme">浅色版 · 更好扫</button>
+    <button type="button" id="save">保存二维码</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= QR matrix (29x29, ECC-H, https://mdl2027.top/) ================= */
+  var QR = [
+  '11111110010001001110101111111',
+  '10000010001110110111101000001',
+  '10111010011000000000101011101',
+  '10111010011110001111001011101',
+  '10111010110110100111001011101',
+  '10000010010000110001001000001',
+  '11111110101010101010101111111',
+  '00000000111011010110000000000',
+  '00110011111000001001111010000',
+  '11000001101101101100001110001',
+  '10110111100101100110001010010',
+  '01101000011101001101000111001',
+  '01010011010010011100010101111',
+  '10110101110000110001001101111',
+  '00110010111110100011101111001',
+  '10101000111001100100110011010',
+  '10011010001000001111100111000',
+  '01000101010001010111100100000',
+  '10011110110101100101001011100',
+  '00010000010110101001011000100',
+  '01110111011111101010111111111',
+  '00000000101010110000100011001',
+  '11111110101000000001101010100',
+  '10000010011001100000100010000',
+  '10111010010111010000111111110',
+  '10111010101100101111000011010',
+  '10111010110011001000100101101',
+  '10000010001010011000001011010',
+  '11111110001100010000111101010'
+  ];
+  var N = 29, QUIET = 4, TOTAL = N + QUIET * 2, S = 1040, CELL = S / TOTAL;
+  var qcv = document.getElementById('qr'), qctx = qcv.getContext('2d');
+  var card = document.getElementById('card');
+  var mode = 'night';
+  var ANIM_MS = 1750;
+  var animStart = 0, raf = 0, drawing = false;
+
+  function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+
+  function star(c, x, y, R, color, lw){
+    c.strokeStyle = color; c.lineWidth = lw; c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(x - R, y); c.lineTo(x + R, y);
+    c.moveTo(x, y - R); c.lineTo(x, y + R);
+    /* small diagonal ticks for a sparkle look */
+    var r2 = R * 0.42;
+    c.moveTo(x - r2 * 0.7, y - r2 * 0.7); c.lineTo(x + r2 * 0.7, y + r2 * 0.7);
+    c.moveTo(x + r2 * 0.7, y - r2 * 0.7); c.lineTo(x - r2 * 0.7, y + r2 * 0.7);
+    c.stroke();
+  }
+
+  function paint(ctx, size, m, prog){
+    var cell = size / TOTAL, q = QUIET, r, c;
+    if(m === 'paper'){
+      var bg = ctx.createLinearGradient(0, 0, 0, size);
+      bg.addColorStop(0, '#fdf5e4'); bg.addColorStop(1, '#f1dfba');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+    }
+    for(r = 0; r < N; r++){
+      for(c = 0; c < N; c++){
+        if(QR[r].charAt(c) !== '1') continue;
+        var p = prog ? prog(r, c) : 1;
+        if(p <= 0) continue;
+        var e = easeOut(p);
+        var cx = (q + c + 0.5) * cell, cy = (q + r + 0.5) * cell;
+        var big = ((r * 7 + c * 13) % 19 === 0);   /* sprinkle a few bigger sparks */
+        if(m === 'night'){
+          ctx.globalCompositeOperation = 'lighter';
+          var R = cell * (big ? 1.05 : 0.92) * (0.55 + 0.45 * e);
+          var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+          g.addColorStop(0, 'rgba(255,250,235,' + (0.98 * e) + ')');
+          g.addColorStop(0.30, 'rgba(255,222,150,' + (0.62 * e) + ')');
+          g.addColorStop(0.62, 'rgba(255,170,80,' + (0.20 * e) + ')');
+          g.addColorStop(1, 'rgba(255,140,50,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill();
+          /* core */
+          ctx.fillStyle = 'rgba(255,248,228,' + (0.97 * e) + ')';
+          ctx.beginPath(); ctx.arc(cx, cy, cell * 0.345 * e, 0, 6.2832); ctx.fill();
+          if(big){
+            star(ctx, cx, cy, cell * 0.60 * e, 'rgba(255,226,164,' + (0.85 * e) + ')', cell * 0.07);
+          }
+          ctx.globalCompositeOperation = 'source-over';
+        } else {
+          /* cream paper: dark ink bursts */
+          var g2 = ctx.createRadialGradient(cx, cy, 0, cx, cy, cell * 0.80);
+          g2.addColorStop(0, 'rgba(196,120,50,' + (0.22 * e) + ')');
+          g2.addColorStop(1, 'rgba(196,120,50,0)');
+          ctx.fillStyle = g2;
+          ctx.beginPath(); ctx.arc(cx, cy, cell * 0.80, 0, 6.2832); ctx.fill();
+          var rr = cell * (big ? 0.40 : 0.33) * e;
+          ctx.fillStyle = 'rgba(46,26,14,' + (0.97 * e) + ')';
+          ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 6.2832); ctx.fill();
+          if(big){
+            star(ctx, cx, cy, cell * 0.58 * e, 'rgba(60,32,14,' + (0.9 * e) + ')', cell * 0.065);
+          }
+        }
+      }
+    }
+  }
+
+  function progFor(t){
+    return function(r, c){
+      var dx = c - 14, dy = r - 14;
+      var dist = Math.sqrt(dx * dx + dy * dy) / 19.8;        /* 0 center .. ~1 corner */
+      var rnd = ((r * 37 + c * 53) % 101) / 100;
+      var delay = dist * 520 + rnd * 300;
+      return clamp01((t - delay) / 430);
+    };
+  }
+
+  function drawStatic(){
+    qctx.clearRect(0, 0, S, S);
+    paint(qctx, S, mode, null);
+  }
+  function drawAnimated(t){
+    qctx.clearRect(0, 0, S, S);
+    paint(qctx, S, mode, progFor(t));
+  }
+  function startBloom(){
+    cancelAnimationFrame(raf);
+    if(reduce){ drawStatic(); return; }
+    animStart = performance.now();
+    function step(){
+      var t = performance.now() - animStart;
+      if(t >= ANIM_MS){ drawStatic(); return; }
+      drawAnimated(t);
+      raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+
+  /* ================= background fireworks ================= */
+  var bg = document.getElementById('bg'), bctx = bg.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  function resize(){
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    bg.width = Math.round(W * DPR); bg.height = Math.round(H * DPR);
+    bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize(); window.addEventListener('resize', resize);
+  var PALETTE = ['#ffd27a', '#ff9aa2', '#9fb4ff', '#ffe7c2', '#ffb86b', '#d7a1ff'];
+  var rockets = [], parts = [], lastLaunch = 0, lastT = 0, MAXP = reduce ? 260 : 900;
+
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function launch(){
+    rockets.push({ x: rnd(W * 0.06, W * 0.94), y: H + 8, vx: rnd(-28, 28), vy: -rnd(H * 0.62, H * 0.84), ty: rnd(H * 0.12, H * 0.40), col: PALETTE[Math.floor(Math.random() * PALETTE.length)] });
+  }
+  function burst(x, y, col, n){
+    for(var i = 0; i < n && parts.length < MAXP; i++){
+      var a = Math.random() * 6.2832, sp = rnd(40, 230);
+      parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: rnd(0.50, 0.95), col: Math.random() < 0.28 ? PALETTE[Math.floor(Math.random() * PALETTE.length)] : col, size: rnd(1.1, 2.3) });
+    }
+  }
+  function frame(now){
+    var dt = Math.min(0.05, (now - lastT) / 1000 || 0.016); lastT = now;
+    bctx.globalCompositeOperation = 'destination-out';
+    bctx.fillStyle = 'rgba(0,0,0,0.17)';
+    bctx.fillRect(0, 0, W, H);
+    bctx.globalCompositeOperation = 'lighter';
+    if(!reduce && now - lastLaunch > rnd(1200, 2000) && now - lastLaunch > 900){ lastLaunch = now; launch(); }
+    for(var i = rockets.length - 1; i >= 0; i--){
+      var r = rockets[i];
+      r.x += r.vx * dt; r.y += r.vy * dt; r.vy += 60 * dt;
+      bctx.fillStyle = r.col;
+      bctx.globalAlpha = 0.9;
+      bctx.beginPath(); bctx.arc(r.x, r.y, 1.7, 0, 6.2832); bctx.fill();
+      bctx.globalAlpha = 0.35;
+      bctx.beginPath(); bctx.arc(r.x - r.vx * 0.03, r.y - r.vy * 0.03, 1.2, 0, 6.2832); bctx.fill();
+      bctx.globalAlpha = 1;
+      if(r.y <= r.ty || r.vy >= -10){ burst(r.x, r.y, r.col, reduce ? 26 : Math.floor(rnd(46, 84))); rockets.splice(i, 1); }
+    }
+    for(var k = parts.length - 1; k >= 0; k--){
+      var p = parts[k];
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.975; p.vy = p.vy * 0.975 + 42 * dt;
+      p.life -= p.decay * dt;
+      if(p.life <= 0){ parts.splice(k, 1); continue; }
+      bctx.globalAlpha = p.life;
+      bctx.fillStyle = p.col;
+      bctx.beginPath(); bctx.arc(p.x, p.y, p.size * (0.55 + 0.45 * p.life), 0, 6.2832); bctx.fill();
+    }
+    bctx.globalAlpha = 1;
+    bctx.globalCompositeOperation = 'source-over';
+    requestAnimationFrame(frame);
+  }
+  /* one opening firework above the card */
+  setTimeout(function(){
+    if(reduce) return;
+    burst(W * 0.5, Math.min(H * 0.30, 300), '#ffd27a', 90);
+    setTimeout(function(){ burst(W * 0.24, H * 0.22, '#ff9aa2', 60); }, 380);
+    setTimeout(function(){ burst(W * 0.78, H * 0.20, '#ffcf7a', 70); }, 720);
+  }, 260);
+  requestAnimationFrame(frame);
+
+  /* ================= controls ================= */
+  document.getElementById('replay').addEventListener('click', function(){
+    startBloom();
+    if(!reduce){
+      burst(W * 0.5, Math.min(H * 0.30, 300), '#ffd27a', 80);
+      setTimeout(function(){ burst(W * 0.30, H * 0.24, '#ff9aa2', 55); }, 320);
+      setTimeout(function(){ burst(W * 0.72, H * 0.25, '#ffe7c2', 60); }, 620);
+    }
+  });
+  var themeBtn = document.getElementById('theme');
+  themeBtn.addEventListener('click', function(){
+    mode = (mode === 'night') ? 'paper' : 'night';
+    card.classList.toggle('cream', mode === 'paper');
+    themeBtn.textContent = (mode === 'night') ? '浅色版 · 更好扫' : '烟花版 · 更好看';
+    drawStatic();
+  });
+  document.getElementById('save').addEventListener('click', function(){
+    var out = document.createElement('canvas');
+    var OS = 1200;
+    out.width = OS; out.height = OS;
+    var octx = out.getContext('2d');
+    if(mode === 'night'){
+      var g = octx.createRadialGradient(OS * 0.5, OS * 0.42, 0, OS * 0.5, OS * 0.5, OS * 0.72);
+      g.addColorStop(0, '#141a36'); g.addColorStop(1, '#060812');
+      octx.fillStyle = g; octx.fillRect(0, 0, OS, OS);
+    }
+    paint(octx, OS, mode, null);
+    try{
+      var a = document.createElement('a');
+      a.href = out.toDataURL('image/png');
+      a.download = (mode === 'night') ? 'mdl2027-qr-fireworks.png' : 'mdl2027-qr-light.png';
+      document.body.appendChild(a); a.click(); a.remove();
+    }catch(err){}
+  });
+
+  /* keyboard: R replays, T toggles theme */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'r' || e.key === 'R'){ document.getElementById('replay').click(); }
+    if(e.key === 't' || e.key === 'T'){ themeBtn.click(); }
+  });
+
+  startBloom();
+  window.__qr = { matrix: QR, mode: function(){ return mode; } };
+})();
+</script>
+</body>
+</html>
