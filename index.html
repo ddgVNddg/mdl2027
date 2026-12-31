@@ -618,34 +618,171 @@ html[data-phase="eve"] .omi-rim{background:linear-gradient(180deg,#ffe9b8,#c9a15
 </button>
 
 <!-- ===== COVER ===== -->
-<section class="cover" id="cover">
-  <div class="cover-inner">
-    <svg class="doodle cd cd1" aria-hidden="true"><use href="#d-sparkle"/></svg>
-    <svg class="doodle cd cd2" aria-hidden="true"><use href="#d-star"/></svg>
-    <svg class="doodle cd cd3" aria-hidden="true"><use href="#d-heart"/></svg>
-    <svg class="doodle cd cd4" aria-hidden="true"><use href="#d-sparkle"/></svg>
-    <div class="eyebrow only-eve">2027 · NEW YEAR GIFT</div>
-    <div class="eyebrow only-ny">2027 · HAPPY NEW YEAR</div>
-    <h1 class="year foil" aria-hidden="true">2027</h1>
-    <h2 class="cover-title foil only-eve">致 <b>校霸</b></h2>
-    <h2 class="cover-title foil only-ny">校霸，<b>新年快乐</b></h2>
-    <p class="cover-sub only-eve">一份小小的心意 · 零点前悄悄送达</p>
-    <p class="cover-sub only-ny">新年的第一缕光，和第一份礼物</p>
-    <div class="cover-kao">(｡･ω･｡)ﾉ♡</div>
 
-    <button class="envelope" id="envelope" type="button" aria-label="拆开信封">
-      <span class="env-back"></span>
-      <span class="env-paper"><span class="to">To · 校霸</span><span class="from">from 您的头牌小弟</span></span>
-      <span class="env-front"></span>
-      <span class="env-flap"></span>
-      <span class="env-seal" aria-hidden="true">霸</span>
-    </button>
+<style id="v5-style">
+/* ===== Windows 11 lock / login / boot ===== */
+.win-lock{position:fixed;inset:0;z-index:70;overflow:hidden;color:#fff;background:#03060f;
+  font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  transition:opacity .6s ease,visibility .6s ease;cursor:pointer;user-select:none;-webkit-user-select:none}
+.win-lock .bloom-wrap{position:absolute;inset:0}
+.win-lock .bloom{width:100%;height:100%;display:block}
+html[data-phase="ny"] .win-lock .bloom{filter:hue-rotate(118deg) saturate(1.08) brightness(1.02)}
+.win-lock .bloom-vignette{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.34) 100%),
+  linear-gradient(180deg, rgba(0,0,0,.14), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 72%, rgba(0,0,0,.34))}
+.win-lock .lock-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:29vh;pointer-events:none}
+.lock-clock{display:flex;flex-direction:column;align-items:center;transition:opacity .45s ease,transform .45s ease}
+.win-lock.behind .lock-clock{opacity:0;transform:translateY(-14px)}
+.lock-time{font-size:clamp(80px,10.5vw,128px);font-weight:300;line-height:1;letter-spacing:-.015em;font-variant-numeric:tabular-nums;text-shadow:0 3px 26px rgba(0,0,12,.38)}
+.lock-date{font-size:clamp(17px,1.9vw,23px);font-weight:400;opacity:.95;margin-top:10px;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,12,.42)}
+.win-lock .countdown{margin-top:22px;padding:9px 20px;border-radius:999px;background:rgba(8,18,42,.34);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;letter-spacing:.04em;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,.16)}
+.win-lock .countdown .dot{width:7px;height:7px;background:#9fd4ff;box-shadow:0 0 0 4px rgba(159,212,255,.18)}
+.win-lock .countdown b{color:#fff;font-weight:600}
+.win-lock .countdown.hot{border-color:rgba(255,255,255,.5)}
+.win-lock .countdown.hot .dot{background:#ffd98f;box-shadow:0 0 0 4px rgba(255,217,143,.25)}
+.lock-foot{position:absolute;left:0;right:0;bottom:0;padding:0 16px 40px;display:flex;justify-content:center}
+.lock-hint{font-size:14px;letter-spacing:.08em;color:rgba(255,255,255,.86);text-shadow:0 1px 10px rgba(0,0,0,.5);animation:hintPulse 2.8s ease-in-out infinite;text-align:center}
+@keyframes hintPulse{0%,100%{opacity:.5}50%{opacity:.95}}
+.win-lock.behind{cursor:default}
+.win-lock.gone{opacity:0;visibility:hidden;pointer-events:none}
 
-    <div class="countdown"><span class="dot"></span><span id="cdText">正在计算…</span></div>
-    <div class="hint only-eve">轻点信封拆开 · 零点一过，它会悄悄换上另一身衣裳</div>
-    <div class="hint only-ny">轻点信封 · 拆开 2027 的第一份礼物</div>
+.win-login{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
+  background:rgba(6,12,28,.42);-webkit-backdrop-filter:blur(30px) saturate(1.25);backdrop-filter:blur(30px) saturate(1.25);
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,"Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s ease}
+.win-login.show{opacity:1;visibility:visible}
+.win-login.out{opacity:0}
+.lg-inner{display:flex;flex-direction:column;align-items:center;transform:translateY(-5vh)}
+.lg-avatar{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,#a6d6ff,#3f72c9 46%,#162f5f 100%);
+  box-shadow:0 12px 44px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.26);
+  font-family:"KaiWeb","KaiTi","STKaiti",serif;font-size:46px;font-weight:600;color:#fff;padding-bottom:4px}
+.lg-name{font-size:26px;font-weight:400;margin-top:18px;letter-spacing:.06em}
+.lg-form{margin-top:26px;display:flex;align-items:center;gap:10px}
+.lg-pin{width:250px;height:40px;border:0;border-bottom:1.5px solid rgba(255,255,255,.62);background:transparent;color:#fff;font-size:17px;letter-spacing:.2em;padding:0 6px;outline:none;font-family:inherit;transition:border-color .2s ease}
+.lg-pin::placeholder{color:rgba(255,255,255,.6);letter-spacing:.08em}
+.lg-pin:focus{border-bottom-color:#66c8ff}
+.lg-go{height:38px;padding:0 20px;border-radius:19px;border:0;background:#5cc2ff;color:#04121f;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s ease,transform .15s ease}
+.lg-go:hover{background:#7bd0ff}
+.lg-go:active{transform:scale(.97)}
+.lg-msg{min-height:20px;margin-top:14px;font-size:13px;color:#ffb4b4}
+.lg-hint{margin-top:2px;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.5)}
+.lg-tray{position:absolute;right:44px;bottom:34px;display:flex;gap:26px;font-size:18px;color:rgba(255,255,255,.78)}
+@keyframes pinWrong{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.lg-pin.wrong{animation:pinWrong .38s ease}
+
+.win-boot{position:fixed;inset:0;z-index:90;background:#000;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,"Microsoft YaHei UI","Microsoft YaHei",sans-serif;opacity:0;transition:opacity .85s ease}
+.win-boot.show{display:flex;opacity:1}
+.win-boot.out{opacity:0}
+.w11-spinner{position:relative;width:56px;height:56px;animation:w11spin 1.5s linear infinite}
+.w11-spinner i{position:absolute;left:50%;top:50%;width:5.5px;height:5.5px;margin:-2.75px 0 0 -2.75px;border-radius:50%;background:#fff}
+.w11-spinner i:nth-child(1){transform:rotate(0deg) translateY(-22px);opacity:1}
+.w11-spinner i:nth-child(2){transform:rotate(45deg) translateY(-22px);opacity:.86}
+.w11-spinner i:nth-child(3){transform:rotate(90deg) translateY(-22px);opacity:.72}
+.w11-spinner i:nth-child(4){transform:rotate(135deg) translateY(-22px);opacity:.58}
+.w11-spinner i:nth-child(5){transform:rotate(180deg) translateY(-22px);opacity:.44}
+.w11-spinner i:nth-child(6){transform:rotate(225deg) translateY(-22px);opacity:.32}
+.w11-spinner i:nth-child(7){transform:rotate(270deg) translateY(-22px);opacity:.2}
+.w11-spinner i:nth-child(8){transform:rotate(315deg) translateY(-22px);opacity:.12}
+@keyframes w11spin{to{transform:rotate(360deg)}}
+.w11-boot-text{margin-top:30px;font-size:19px;font-weight:300;letter-spacing:.16em;text-indent:.16em;color:#fff}
+@media (max-width:600px){
+  .win-lock .lock-inner{padding-top:24vh}
+  .lg-pin{width:190px}
+  .lg-avatar{width:88px;height:88px;font-size:40px}
+  .lg-tray{right:26px;bottom:26px;gap:20px}
+  .lock-foot{padding-bottom:34px}
+  .w11-boot-text{font-size:17px}
+}
+@media (prefers-reduced-motion: reduce){
+  .w11-spinner{animation:none}
+  .lock-hint{animation:none;opacity:.85}
+}
+</style>
+<section class="win-lock" id="winLock" aria-label="锁屏">
+  <div class="bloom-wrap" aria-hidden="true">
+    <svg class="bloom" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="wbg" cx="50%" cy="46%" r="75%">
+          <stop offset="0" stop-color="#10316e"/>
+          <stop offset=".42" stop-color="#0a1d45"/>
+          <stop offset="1" stop-color="#030712"/>
+        </radialGradient>
+        <linearGradient id="wpa" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#3d7bff" stop-opacity="0"/>
+          <stop offset=".25" stop-color="#3f82ff" stop-opacity=".50"/>
+          <stop offset=".62" stop-color="#6fb8ff" stop-opacity=".72"/>
+          <stop offset=".88" stop-color="#bfe6ff" stop-opacity=".62"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity=".15"/>
+        </linearGradient>
+        <linearGradient id="wpb" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#59b6ff" stop-opacity=".05"/>
+          <stop offset=".4" stop-color="#58b4ff" stop-opacity=".55"/>
+          <stop offset=".8" stop-color="#9fe4ff" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#e8f8ff" stop-opacity=".25"/>
+        </linearGradient>
+        <radialGradient id="wpc" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#cfeaff" stop-opacity=".9"/>
+          <stop offset=".55" stop-color="#5aa6ff" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#2c5bd0" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="wblurA" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+        <filter id="wblurB" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+        <filter id="wblurC" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#wbg)"/>
+      <g transform="translate(960 505)" filter="url(#wblurA)" opacity=".92">
+        <path d="M0 0 C160 -215 470 -245 610 -95 C545 45 215 110 0 0 Z" fill="url(#wpa)" transform="rotate(-12) scale(1.06)"/>
+        <path d="M0 0 C160 -215 470 -245 610 -95 C545 45 215 110 0 0 Z" fill="url(#wpa)" transform="rotate(33) scale(.94)"/>
+        <path d="M0 0 C160 -215 470 -245 610 -95 C545 45 215 110 0 0 Z" fill="url(#wpa)" transform="rotate(78) scale(1.02)"/>
+        <path d="M0 0 C160 -215 470 -245 610 -95 C545 45 215 110 0 0 Z" fill="url(#wpa)" transform="rotate(123) scale(.9)"/>
+        <path d="M0 0 C160 -215 470 -245 610 -95 C545 45 215 110 0 0 Z" fill="url(#wpa)" transform="rotate(168) scale(1.05)"/>
+        <path d="M0 0 C160 -215 470 -245 610 -95 C545 45 215 110 0 0 Z" fill="url(#wpa)" transform="rotate(213) scale(.96)"/>
+        <path d="M0 0 C160 -215 470 -245 610 -95 C545 45 215 110 0 0 Z" fill="url(#wpa)" transform="rotate(258) scale(1.03)"/>
+        <path d="M0 0 C160 -215 470 -245 610 -95 C545 45 215 110 0 0 Z" fill="url(#wpa)" transform="rotate(303) scale(.92)"/>
+      </g>
+      <g transform="translate(960 505)" filter="url(#wblurB)" opacity=".95">
+        <path d="M0 0 C120 -160 350 -180 450 -70 C400 35 160 80 0 0 Z" fill="url(#wpb)" transform="rotate(18) scale(.66)"/>
+        <path d="M0 0 C120 -160 350 -180 450 -70 C400 35 160 80 0 0 Z" fill="url(#wpb)" transform="rotate(78) scale(.6)"/>
+        <path d="M0 0 C120 -160 350 -180 450 -70 C400 35 160 80 0 0 Z" fill="url(#wpb)" transform="rotate(138) scale(.68)"/>
+        <path d="M0 0 C120 -160 350 -180 450 -70 C400 35 160 80 0 0 Z" fill="url(#wpb)" transform="rotate(198) scale(.62)"/>
+        <path d="M0 0 C120 -160 350 -180 450 -70 C400 35 160 80 0 0 Z" fill="url(#wpb)" transform="rotate(258) scale(.66)"/>
+        <path d="M0 0 C120 -160 350 -180 450 -70 C400 35 160 80 0 0 Z" fill="url(#wpb)" transform="rotate(318) scale(.6)"/>
+      </g>
+      <ellipse cx="960" cy="505" rx="240" ry="210" fill="url(#wpc)" filter="url(#wblurC)" opacity=".55"/>
+    </svg>
+    <div class="bloom-vignette"></div>
   </div>
+  <div class="lock-inner">
+    <div class="lock-clock">
+      <div class="lock-time" id="lockTime">21:31</div>
+      <div class="lock-date" id="lockDate">2026年12月31日 星期四</div>
+      <div class="countdown lock-cd"><span class="dot"></span><span id="cdText">正在计算…</span></div>
+    </div>
+  </div>
+  <div class="lock-foot"><div class="lock-hint" id="lockHint">点击任意位置，或按任意键登录</div></div>
 </section>
+
+<div class="win-login" id="winLogin" aria-hidden="true">
+  <div class="lg-inner">
+    <div class="lg-avatar" aria-hidden="true"><span>霸</span></div>
+    <div class="lg-name">校霸</div>
+    <form class="lg-form" id="pinForm" autocomplete="off">
+      <input class="lg-pin" id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="PIN">
+      <button class="lg-go" id="pinGo" type="submit" aria-label="登录">登录</button>
+    </form>
+    <div class="lg-msg" id="pinMsg" role="alert"></div>
+    <div class="lg-hint">提示：2027</div>
+  </div>
+  <div class="lg-tray" aria-hidden="true"><span>&#127760;</span><span>&#9211;</span></div>
+</div>
+
+<div class="win-boot" id="winBoot" aria-hidden="true">
+  <div class="w11-spinner"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="w11-boot-text">新年礼物查收中</div>
+</div>
 
 <main id="main">
   <!-- NY-only ribbon -->
@@ -694,10 +831,10 @@ html[data-phase="eve"] .omi-rim{background:linear-gradient(180deg,#ffe9b8,#c9a15
             <div class="w-date" id="wDate">12月31日 周四</div>
           </div>
           <div class="w-tiles">
-            <div class="w-tile"><span class="w-k">品名</span><span class="w-v">校霸<span class="w-em"> 2027 限定版 · 仅此一件</span></span></div>
-            <div class="w-tile"><span class="w-k">产地</span><span class="w-v">我们班</span></div>
-            <div class="w-tile"><span class="w-k">出厂日期</span><span class="w-v">你出生的那天</span></div>
-            <div class="w-tile"><span class="w-k">有效期</span><span class="w-v">长期有效 · 永久在线</span></div>
+            <div class="w-tile"><span class="w-k">姓名</span><span class="w-v">校霸<span class="w-em"> 2027 限定版</span></span></div>
+            <div class="w-tile"><span class="w-k">班级</span><span class="w-v">我们班</span></div>
+            <div class="w-tile"><span class="w-k">生日</span><span class="w-v">你出生的那天</span></div>
+            <div class="w-tile"><span class="w-k">陪伴期限</span><span class="w-v">长期有效 · 永久在线</span></div>
             <div class="w-tile"><span class="w-k">日常保养</span><span class="w-v">按时吃饭 · 早点睡觉 · 少熬夜</span></div>
             <div class="w-tile"><span class="w-k">注意事项</span><span class="w-v">开心优先；遇到难题，随时找朋友</span></div>
             <div class="w-tile"><span class="w-k">售后服务</span><span class="w-v">您的头牌小弟 · 全年无休</span></div>
@@ -845,32 +982,32 @@ html[data-phase="eve"] .omi-rim{background:linear-gradient(180deg,#ffe9b8,#c9a15
     if(p !== phase) applyPhase(p, true);
   }, 250);
 
-  /* ---------- open envelope ---------- */
+  /* ---------- entry (Win11 lock -> login -> boot -> terminal) ---------- */
   var opened = false;
-  function openGift(){
+  function enterGift(){
     if(opened) return; opened = true;
-    var env = $('#envelope'), cover = $('#cover');
-    env.classList.add('opening');
-    Music.start();
-    FW.salvo(6);
-    setTimeout(function(){ FW.burst(innerWidth/2, innerHeight*0.36, {kind:'heart'}); }, 300);
-    setTimeout(function(){ FW.salvo(5); }, 900);
+    document.body.classList.remove('locked');
+    var L = $('#letter');
+    var root = document.documentElement, prevSB = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.max(0, L.offsetTop - 24));
+    root.style.scrollBehavior = prevSB;
+    L.classList.add('in');
+    L.classList.add('enter');
+    setTimeout(function(){ revealScan(); }, 80);
+    countUp();
+    setTimeout(function(){ if(window.__term) window.__term.start(); }, 560);
     setTimeout(function(){
-      cover.classList.add('hide');
-      document.body.classList.remove('locked');
-      var L = $('#letter');
-      L.classList.add('in');
-      L.classList.add('enter');
-      setTimeout(function(){ revealScan(); }, 80);
-      countUp();
-      setTimeout(function(){ if(window.__term) window.__term.start(); }, 420);
-    }, 1250);
-    setTimeout(function(){
-      window.scrollTo({top: Math.max(0, $('#letter').offsetTop - 20), behavior:'smooth'});
-    }, 1550);
-    setTimeout(function(){ FW.burst(innerWidth*0.5, innerHeight*0.26, {kind:'ring'}); FW.confetti(); }, 1700);
+      try{
+        FW.salvo(6);
+        FW.burst(innerWidth*0.5, innerHeight*0.30, {kind:'heart'});
+        setTimeout(function(){ FW.salvo(5); }, 900);
+        setTimeout(function(){ FW.confetti(); }, 1400);
+      }catch(e){}
+    }, 260);
   }
-  $('#envelope').addEventListener('click', openGift);
+  window.__enterGift = enterGift;
+  window.__startMusic = function(){ try{ Music.start(); }catch(e){} };
 
   /* ---------- reveal ---------- */
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
@@ -1330,12 +1467,14 @@ html[data-phase="eve"] .omi-rim{background:linear-gradient(180deg,#ffe9b8,#c9a15
     + '我真的很庆幸，能认识你。\n\n'
     + '后来慢慢熟了，才发现我们真的有很多巧合——\n'
     + '去过同一个地方旅游，想的事情也常常一样。\n'
-    + '我平时有些地方不太严谨，你总能及时提醒我。\n'
-    + '真的很谢谢你。\n\n'
-    + '你身上真的有很多值得我学习的地方。\n\n'
+    + '我平时有些地方不太严谨，你总能第一时间提醒我。\n'
+    + '真的很谢谢你，一直这么耐心，也一直这么认真。\n\n'
+    + '你身上真的有很多值得我学习的地方——\n'
+    + '认真、细心，还有那份稳稳的可靠。\n\n'
     + '2026 年，有遗憾，也有惊喜。\n'
     + '愿你在 2027 年，运气再好一点：\n'
-    + '想做的事都能做成，想去的地方都能去到。\n\n'
+    + '想做的事都能做成，想去的地方都能去到；\n'
+    + '也愿生活温柔待你，把最好的都留给你。\n\n'
     + '新年快乐！(￣▽￣)ノ\n\n'
     + '　　　　　　　　　　　　—— 您的头牌小弟\n'
     + '　　　　　　　　　　　　　　　　2026.12.31\n';
@@ -1411,6 +1550,78 @@ html[data-phase="eve"] .omi-rim{background:linear-gradient(180deg,#ffe9b8,#c9a15
     wD.textContent = (d.getMonth()+1) + '月' + d.getDate() + '日 ' + wk;
   }
   updWatch(); setInterval(updWatch, 1000);
+})();
+</script>
+<script id="v5-js">
+(function(){
+  "use strict";
+  var lock = document.getElementById('winLock'),
+      login = document.getElementById('winLogin'),
+      boot = document.getElementById('winBoot'),
+      pinForm = document.getElementById('pinForm'),
+      pin = document.getElementById('pinInput'),
+      msg = document.getElementById('pinMsg'),
+      lt = document.getElementById('lockTime'),
+      ld = document.getElementById('lockDate');
+  if(!lock || !login || !boot) return;
+  var loginShown = false, booted = false;
+
+  function openLogin(){
+    if(loginShown || booted) return;
+    loginShown = true;
+    lock.classList.add('behind');
+    login.classList.add('show');
+    login.setAttribute('aria-hidden', 'false');
+    setTimeout(function(){ try{ pin.focus(); }catch(e){} }, 450);
+  }
+  lock.addEventListener('click', openLogin);
+  document.addEventListener('keydown', function(e){
+    if(!loginShown && !booted && !e.metaKey && !e.ctrlKey && !e.altKey){ openLogin(); }
+  });
+
+  function wrongPin(){
+    msg.textContent = 'PIN 不正确，请重试。';
+    pin.classList.remove('wrong'); void pin.offsetWidth; pin.classList.add('wrong');
+    pin.value = ''; try{ pin.focus(); }catch(e){}
+  }
+  pin.addEventListener('input', function(){ if(msg.textContent){ msg.textContent = ''; } });
+
+  pinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(booted) return;
+    var v = (pin.value || '').trim();
+    if(v !== '2027'){ wrongPin(); return; }
+    startBoot();
+  });
+
+  function startBoot(){
+    booted = true;
+    msg.textContent = '';
+    if(window.__startMusic) window.__startMusic();
+    login.classList.add('out');
+    setTimeout(function(){ login.style.display = 'none'; }, 520);
+    boot.classList.add('show');
+    boot.setAttribute('aria-hidden', 'false');
+    setTimeout(function(){
+      try{ if(window.__enterGift) window.__enterGift(); }catch(e){ if(window.console) console.error(e); }
+      boot.classList.add('out');
+      setTimeout(function(){ boot.style.display = 'none'; lock.style.display = 'none'; }, 900);
+    }, 3000);
+  }
+
+  function updLockClock(){
+    if(!lt || !ld) return;
+    var pre = (/[?&]preview=(eve|ny)/.exec(location.search) || [])[1] || '';
+    var d = new Date();
+    if(pre === 'ny'){ lt.textContent = '00:00'; ld.textContent = '2027年1月1日 星期五'; return; }
+    if(pre === 'eve'){ lt.textContent = '23:59'; ld.textContent = '2026年12月31日 星期四'; return; }
+    var hh = d.getHours(), mm = d.getMinutes();
+    lt.textContent = (hh<10?'0':'') + hh + ':' + (mm<10?'0':'') + mm;
+    var wk = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+    ld.textContent = d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日 ' + wk;
+  }
+  updLockClock();
+  setInterval(updLockClock, 1000);
 })();
 </script>
 </body>
