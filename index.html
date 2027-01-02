@@ -616,6 +616,18 @@ html[data-phase="eve"] .omi-rim{background:linear-gradient(180deg,#ffe9b8,#c9a15
   .w-scrollhint{right:5%;font-size:9px;letter-spacing:.18em}
 }
 </style>
+<style id="v7-style">
+#bonus{max-width:1240px}
+#bonus .bonus-lead{text-align:center;color:var(--muted);font-size:13.5px;letter-spacing:.08em;line-height:1.9;margin:0 0 22px}
+#bonus .bike-wrap{position:relative;border-radius:22px;overflow:hidden;background:#f4eddd;border:1px solid rgba(246,211,138,.3);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(246,211,138,.07);height:min(72vh,760px);min-height:540px}
+#bonus .bike-frame{display:block;width:100%;height:100%;border:0}
+#bonus .fortune-actions{margin-top:26px}
+#bonus .fortune-actions a.btn-ghost{margin-top:0;text-decoration:none;display:inline-block}
+@media (max-width:760px){
+  #bonus .bike-wrap{height:min(78vh,620px);min-height:460px;border-radius:18px}
+  #bonus .bonus-lead{font-size:12.5px;margin-bottom:16px}
+}
+</style>
 </head>
 <body class="locked" data-phase="eve">
 <div class="sky"></div>
@@ -903,6 +915,21 @@ html[data-phase="ny"] .win-lock .bloom{filter:hue-rotate(118deg) saturate(1.08) 
         <button class="btn-ghost" id="drawBtn" type="button">摇一支签</button>
         <button class="btn-ghost" id="fwBtn" type="button">再看一次烟花</button>
       </div>
+    </div>
+  </article>
+
+  <article class="section reveal" id="bonus">
+    <div class="sec-head">
+      <div class="kicker">BONUS · 彩蛋</div>
+      <h2>奶娃的 3D 兜风日</h2>
+      <div class="orn"><i></i></div>
+    </div>
+    <p class="bonus-lead">一只奶黄色的小团子，骑上了它的自行车——拖一拖，绕着它看看。</p>
+    <div class="bike-wrap">
+      <iframe class="bike-frame" src="bike.html" title="奶娃的 3D 兜风日 · BULBOUS Little Rider 3D" loading="lazy" allow="fullscreen"></iframe>
+    </div>
+    <div class="fortune-actions">
+      <a class="btn-ghost" href="bike.html" target="_blank" rel="noopener">全屏打开奶娃 ↗</a>
     </div>
   </article>
 
